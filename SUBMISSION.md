@@ -33,10 +33,10 @@ inside the `mcp.json` server entry; the submission ZIP contains no
 
 ## Pre-submission checklist
 
-- [ ] **Production endpoint verified.** `mcp.json` + `plugin.json` +
+- [x] **Production endpoint verified.** `mcp.json` + `plugin.json` +
   `agents/openai.yaml` point at `https://apply-mcp.glenride.com/mcp`.
-  Verify live: `/health` returns
-  `{ok:true,app:"apply-mcp",version:"1.0.0",total_jobs:N}`; MCP
+  Verified live 2026-12-03: `/health` returns
+  `{ok:true,app:"apply-mcp",version:"1.0.0",total_jobs:6848}`; MCP
   initialize returns serverInfo `Apply` 1.0.0 (including with
   `Accept: application/json` only — the ChatGPT setup path);
   tools/list returns the 4 read-only tools; every submission test
@@ -45,16 +45,16 @@ inside the `mcp.json` server entry; the submission ZIP contains no
 - [x] **Auth declared.** `plugin.json` →
   `extensions.com.openai.auth.type: "none"`. No sign-in, no reviewer
   credentials needed.
-- [ ] **Privacy + terms published** at
-  `https://apply-mcp.glenride.com/privacy` and `/terms` (served by
-  the MCP server itself).
-- [ ] **Brand assets placed** in `assets/logo/` and `assets/icons/`.
+- [x] **Privacy + terms published** at
+  `https://apply-mcp.glenride.com/privacy` and `/terms` (200,
+  verified live; served by the MCP server itself).
+- [x] **Brand assets placed** in `assets/logo/` and `assets/icons/`.
   `plugin.json` declares `logo` (`./assets/logo/apply-logo-1024.png`)
   + `composerIcon` (`./assets/icons/apply-icon-512.png`); the 256px
-  under-10KB icon (`apply-icon-256-under-10kb.png`) goes in the ZIP
-  for the ChatGPT icon field. `brandColor` `#2D312F`.
-- [ ] **plugin.json + mcp.json validate** against the official
-  agent-plugins.org schemas (jsonschema, 0 errors).
+  under-10KB icon (`apply-icon-256-under-10kb.png`, 1,058B) is in
+  the ZIP for the ChatGPT icon field. `brandColor` `#2D312F`.
+- [x] **plugin.json + mcp.json validate** against the official
+  agent-plugins.org schemas (jsonschema, 0 errors, 2026-12-03).
 - [x] **Category declared** in `chatgpt-app-submission.json`
   (`app_info.category`): **BUSINESS**.
 - [x] **Bundled skill** at `skills/apply/SKILL.md`.

@@ -2,7 +2,7 @@
 #
 # The Apply skill requires the Apply MCP server. The URL below is the
 # production/submission endpoint (apply-mcp.glenride.com) — Docker
-# container `apply-mcp` on the iMac, host port 8799 → container 8792,
+# container `apply-mcp` on the iMac, host port 8800 → container 8792,
 # Cloudflare Tunnel imac-homelab. /health returns
 # {ok:true,app:"apply-mcp",version:"1.0.0",total_jobs:N}; the four
 # tools answer against Apply's public JSON API at apply.glenride.com.
