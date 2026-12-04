@@ -1,0 +1,30 @@
+version: 3
+name: custom
+displayName: Custom MCP Servers
+registry:
+  apply:
+    description: "Apply — Glenride's startup job board ranked by freshness, as an MCP server. Search current startup job postings by keyword, source, age, and remote status; list the freshest jobs; fetch one posting's full record; read board stats. Every posting carries source attribution, posting/first-detected dates, and the original application URL. Read-only; wraps Apply's public JSON API."
+    title: Apply
+    type: remote
+    dateAdded: "2026-12-03T00:00:00Z"
+    ref: ""
+    source: ""
+    remote:
+      transport_type: streamable-http
+      url: https://apply-mcp.glenride.com/mcp
+    tools:
+      - name: search_jobs
+      - name: list_jobs
+      - name: get_job
+      - name: job_stats
+    prompts: 0
+    resources: {}
+    metadata:
+      category: business
+      tags:
+        - apply
+        - jobs
+        - startup
+        - hiring
+        - remote
+      owner: glenride
