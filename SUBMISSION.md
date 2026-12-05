@@ -1,6 +1,6 @@
 # Submission — Apply
 
-**Status: submission package ready (v1.0.0). NOT submitted. The portal
+**Status: submission package ready (v1.0.1). NOT submitted. The portal
 steps need the owner's OpenAI platform account. Every step needs the
 owner's explicit tap.**
 
@@ -14,7 +14,7 @@ inside the `mcp.json` server entry; the submission ZIP contains no
 ## Portal (per Pearls, verified live 2026-11-22)
 
 - **Portal:** platform.openai.com → Plugins page → **Upload new or
-  existing plugin**. Upload `apply-v1.0.0-submission.zip`; the draft
+  existing plugin**. Upload `apply-v1.0.1-submission.zip`; the draft
   opens after validation.
 - **After upload:** Metadata & Skills (fix Issues, upload a corrected
   ZIP if needed) → MCPs (Connect the server, complete domain
@@ -36,8 +36,8 @@ inside the `mcp.json` server entry; the submission ZIP contains no
 - [x] **Production endpoint verified.** `mcp.json` + `plugin.json` +
   `agents/openai.yaml` point at `https://apply-mcp.glenride.com/mcp`.
   Verified live 2026-12-03: `/health` returns
-  `{ok:true,app:"apply-mcp",version:"1.0.0",total_jobs:6848}`; MCP
-  initialize returns serverInfo `Apply` 1.0.0 (including with
+  `{ok:true,app:"apply-mcp",version:"1.0.1",total_jobs:7360}`; MCP
+  initialize returns serverInfo `Apply` 1.0.1 (including with
   `Accept: application/json` only — the ChatGPT setup path);
   tools/list returns the 4 read-only tools; every submission test
   case passes against the live endpoint (see
@@ -56,7 +56,10 @@ inside the `mcp.json` server entry; the submission ZIP contains no
 - [x] **plugin.json + mcp.json validate** against the official
   agent-plugins.org schemas (jsonschema, 0 errors, 2026-12-03).
 - [x] **Category declared** in `chatgpt-app-submission.json`
-  (`app_info.category`): **BUSINESS**.
+  (`app_info.category`): **BUSINESS**; and in `plugin.json`
+  `extensions.com.openai.interface.category`: **Business & Operations**
+  (the portal's listing category — added 2026-12-05 after rereading
+  the OpenAI submission-errors doc; a missing value defaults to Other).
 - [x] **Bundled skill** at `skills/apply/SKILL.md`.
 - [ ] **`review.demo_recording_url` in `plugin.json`.** Required for
   MCP review. No video walkthrough exists yet. **Owner must
@@ -68,7 +71,7 @@ inside the `mcp.json` server entry; the submission ZIP contains no
 - [ ] **Portal upload + MCP connect + Submit for review.** Needs the
   owner's OpenAI platform account (platform.openai.com) —
   organization + verified developer identity. The submission ZIP is
-  ready: `apply-v1.0.0-submission.zip` (no `.app.json`, no `dist/`,
+  ready: `apply-v1.0.1-submission.zip` (no `.app.json`, no `dist/`,
   no `node_modules/`; includes `chatgpt-app-submission.json` and the
   `tests/` directory).
 

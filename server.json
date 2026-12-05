@@ -1,1 +1,22 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","description":"Apply serves Glenride's startup job board (ranked by posting age, with source attribution) to any MCP client: keyword/source/age/remote search, freshest-jobs listing, single-posting fetch, board stats, and job:// resources. Wraps the public read-only JSON API; no auth.","name":"com.glenride/apply","packages":[{"identifier":"apply-mcp","registryType":"npm","runtimeHint":"node","transport":{"type":"stdio"},"version":"1.0.0"}],"repository":{"source":"github","url":"https://github.com/Glenride/apply-mcp"},"title":"Apply — Startup Jobs MCP Server","version":"1.0.0"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Apply serves Glenride's startup job board (ranked by posting age, with source attribution) to any MCP client: keyword/source/age/remote search, freshest-jobs listing, single-posting fetch, board stats, and job:// resources. Wraps the public read-only JSON API; no auth.",
+  "name": "com.glenride/apply",
+  "packages": [
+    {
+      "identifier": "apply-mcp",
+      "registryType": "npm",
+      "runtimeHint": "node",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.1"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/Glenride/apply-mcp"
+  },
+  "title": "Apply \u2014 Startup Jobs MCP Server",
+  "version": "1.0.1"
+}

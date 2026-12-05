@@ -1,1 +1,34 @@
-{"bin":{"apply-mcp":"dist/server.js"},"dependencies":{"@modelcontextprotocol/sdk":"^1.17.0","express":"^4.19.2","zod":"^4.6.7"},"description":"Apply — Glenride's startup job board ranked by freshness, as an MCP server. Search current startup job postings by keyword, source, age, and remote status; list the freshest jobs; fetch one posting's full record; read board stats. Wraps Apply's public read-only JSON API (apply.glenride.com). Stdio for local clients, streamable HTTP for ChatGPT apps/connectors.","devDependencies":{"@types/express":"^4.17.21","@types/node":"^22.0.0","tsx":"^4.16.0","typescript":"^5.9.3"},"engines":{"node":">=18"},"files":["dist","README.md"],"name":"apply-mcp","scripts":{"build":"tsc","dev":"tsx watch src/server.ts","start":"node dist/server.js","start:http":"APPLY_TRANSPORT=http node dist/server.js","test":"tsx tests/test-api.ts && tsx tests/test-live.ts && tsx tests/test-http.ts"},"type":"module","version":"1.0.0"}
+{
+  "bin": {
+    "apply-mcp": "dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "express": "^4.19.2",
+    "zod": "^4.6.7"
+  },
+  "description": "Apply \u2014 Glenride's startup job board ranked by freshness, as an MCP server. Search current startup job postings by keyword, source, age, and remote status; list the freshest jobs; fetch one posting's full record; read board stats. Wraps Apply's public read-only JSON API (apply.glenride.com). Stdio for local clients, streamable HTTP for ChatGPT apps/connectors.",
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "name": "apply-mcp",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "start:http": "APPLY_TRANSPORT=http node dist/server.js",
+    "test": "tsx tests/test-api.ts && tsx tests/test-live.ts && tsx tests/test-http.ts"
+  },
+  "type": "module",
+  "version": "1.0.1"
+}

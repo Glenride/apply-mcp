@@ -284,7 +284,7 @@ const PAGE = (title: string, body: string) => `<!doctype html>
 const PRIVACY_HTML = PAGE(
   "Privacy",
   `<h1>Privacy — Apply MCP Server</h1>
-<p><strong>Last updated:</strong> 2026-12-03. <strong>Version:</strong> ${VERSION}.</p>
+<p><strong>Last updated:</strong> 2026-12-05. <strong>Version:</strong> ${VERSION}.</p>
 <p>The Apply MCP server is a read-only interface to Apply, Glenride's startup job board. It has no accounts, no sign-in, and no auth. It serves public job-posting data from Apply's public API.</p>
 <h2>What the service receives</h2>
 <ul>
@@ -300,6 +300,12 @@ const PRIVACY_HTML = PAGE(
 <li>It never writes anything. Every tool is a read against Apply's public API.</li>
 <li>It never accepts job applications. Application links go to employers' own pages.</li>
 <li>It never sells or shares anything. No personal data is collected.</li>
+</ul>
+<h2>Retention, recipients, and your choices</h2>
+<ul>
+<li><strong>Retention.</strong> No personal data is collected or retained. Tool arguments are not stored; server console lines are kept for availability monitoring and contain no conversation text.</li>
+<li><strong>Recipients.</strong> Nobody. Glenride operates the service; nothing is sold, shared, or sent to third parties.</li>
+<li><strong>Your choices.</strong> For any privacy question, contact Glenride at <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a>.</li>
 </ul>
 <p><a href="/">Apply MCP Server</a> · <a href="/terms">Terms</a> · <a href="https://apply.glenride.com">apply.glenride.com</a></p>`,
 );
@@ -320,11 +326,12 @@ const TERMS_HTML = PAGE(
 );
 
 const HOME_HTML = PAGE(
-  "Startup Jobs MCP Server",
+  "Startup Jobs",
   `<h1>Apply</h1>
-<p><strong>Startup Jobs MCP Server</strong> by <a href="https://glenride.com">Glenride</a>.</p>
+<p><strong>Startup Jobs</strong> by <a href="https://glenride.com">Glenride</a>.</p>
 <p>Apply is a startup job board ranked by freshness: every posting shows when it was posted and where it came from. This MCP server lets any MCP client search current postings, list the freshest jobs, fetch one posting's full record, and read board stats. It is strictly read-only and links out to employers' original application pages.</p>
 <p>MCP endpoint: <code>https://apply-mcp.glenride.com/mcp</code> (streamable HTTP, no auth). Board: <a href="https://apply.glenride.com">apply.glenride.com</a>.</p>
+<p>Support: <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a></p>
 <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`,
 );
 

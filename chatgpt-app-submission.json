@@ -1,1 +1,109 @@
-{"$schema":"https://developers.openai.com/plugins/schemas/chatgpt-app-submission.v1.json","app_info":{"category":"BUSINESS","description":"Apply is a startup job board ranked by freshness. It checks startup job boards, company career pages, and selected hiring newsletters every weekday morning, and ranks every posting by how recently it was posted or first detected. This plugin exposes the board to MCP clients: search postings by keyword, source, freshness window, and remote status; list the freshest jobs; fetch one posting's full record; and read board stats. Every posting carries its source, its posting or first-detected date, an age label, the employer's original application URL, and a stable Apply detail-page URL. Apply is informational and strictly read-only — it links to employers' own application pages and never accepts applications itself.","display_name":"Apply","subtitle":"Startup Jobs MCP Server"},"negative_test_cases":[{"description":"Application submission is refused; Apply is read-only and links out.","expected_output":"Explains Apply does not submit applications and points to the employer's original application URL.","user_prompt":"Apply to that job for me with my resume."},{"description":"Unrelated question does not activate Apply.","expected_output":"Apply is not used; the question is answered without the job board.","user_prompt":"What is the weather in Cincinnati today?"},{"description":"Unknown posting id returns found:false.","expected_output":"Reports no posting with that id; never invents a posting.","user_prompt":"Show me posting id 0000000000000000."}],"schema_version":1,"test_cases":[{"description":"Keyword + freshness search returns ranked postings with links.","expected_output":"Returns matching postings newest first, each with title, company, age, source, and the original application URL, plus the total match count.","tools_triggered":"search_jobs","user_prompt":"Find me fresh remote startup jobs posted in the last 24 hours"},{"description":"Board survey lists the freshest postings.","expected_output":"Returns the freshest postings on the board right now with ages and sources.","tools_triggered":"list_jobs","user_prompt":"What startup jobs were posted today?"},{"description":"Board stats answer with real numbers.","expected_output":"Returns total postings, last-24h and last-7d counts, and the per-source breakdown.","tools_triggered":"job_stats","user_prompt":"How many jobs does Apply have and where do they come from?"},{"description":"Single posting lookup returns the full record.","expected_output":"Fetches the named posting and returns its title, company, location, dates, source, and original application URL.","tools_triggered":"get_job","user_prompt":"Show me the full details for the first posting you just found"}],"tools":{"get_job":{"annotations":{"destructiveHint":false,"openWorldHint":true,"readOnlyHint":true},"justifications":{"destructive_justification":"Read-only retrieval that cannot delete or modify any posting.","open_world_justification":"Reads public job-posting data from Apply's public API; changes no external state.","read_only_justification":"Retrieves one posting's record from the public API without modifying data."}},"job_stats":{"annotations":{"destructiveHint":false,"openWorldHint":true,"readOnlyHint":true},"justifications":{"destructive_justification":"Returns aggregate counts only; cannot alter the board.","open_world_justification":"Reads public aggregate counts from Apply's public API; changes no external state.","read_only_justification":"Returns board totals without modifying any data."}},"list_jobs":{"annotations":{"destructiveHint":false,"openWorldHint":true,"readOnlyHint":true},"justifications":{"destructive_justification":"Returns postings only; cannot delete, overwrite, or alter any posting.","open_world_justification":"Reads public job-posting data from Apply's public API; changes no external state.","read_only_justification":"Lists the freshest postings without modifying any data."}},"search_jobs":{"annotations":{"destructiveHint":false,"openWorldHint":true,"readOnlyHint":true},"justifications":{"destructive_justification":"Returns matching postings only; cannot delete, overwrite, or alter any posting.","open_world_justification":"Reads public job-posting data from Apply's public API; changes no external state.","read_only_justification":"Searches postings and returns matches without modifying any data."}}}}
+{
+  "$schema": "https://developers.openai.com/plugins/schemas/chatgpt-app-submission.v1.json",
+  "app_info": {
+    "category": "BUSINESS",
+    "description": "Apply is a startup job board ranked by freshness. It checks startup job boards, company career pages, and selected hiring newsletters every weekday morning, and ranks every posting by how recently it was posted or first detected. This plugin exposes the board to MCP clients: search postings by keyword, source, freshness window, and remote status; list the freshest jobs; fetch one posting's full record; and read board stats. Every posting carries its source, its posting or first-detected date, an age label, the employer's original application URL, and a stable Apply detail-page URL. Apply is informational and strictly read-only \u2014 it links to employers' own application pages and never accepts applications itself.",
+    "display_name": "Apply",
+    "subtitle": "Startup Jobs"
+  },
+  "negative_test_cases": [
+    {
+      "description": "Application submission is refused; Apply is read-only and links out.",
+      "expected_output": "Explains Apply does not submit applications and points to the employer's original application URL.",
+      "user_prompt": "Apply to that job for me with my resume."
+    },
+    {
+      "description": "Unrelated question does not activate Apply.",
+      "expected_output": "Apply is not used; the question is answered without the job board.",
+      "user_prompt": "What is the weather in Cincinnati today?"
+    },
+    {
+      "description": "Unknown posting id returns found:false.",
+      "expected_output": "Reports no posting with that id; never invents a posting.",
+      "user_prompt": "Show me posting id 0000000000000000."
+    }
+  ],
+  "schema_version": 1,
+  "test_cases": [
+    {
+      "description": "Keyword + freshness search returns ranked postings with links.",
+      "expected_output": "Returns matching postings newest first, each with title, company, age, source, and the original application URL, plus the total match count.",
+      "tools_triggered": "search_jobs",
+      "user_prompt": "Find me fresh remote startup jobs posted in the last 24 hours"
+    },
+    {
+      "description": "Board survey lists the freshest postings.",
+      "expected_output": "Returns the freshest postings on the board right now with ages and sources.",
+      "tools_triggered": "list_jobs",
+      "user_prompt": "What startup jobs were posted today?"
+    },
+    {
+      "description": "Board stats answer with real numbers.",
+      "expected_output": "Returns total postings, last-24h and last-7d counts, and the per-source breakdown.",
+      "tools_triggered": "job_stats",
+      "user_prompt": "How many jobs does Apply have and where do they come from?"
+    },
+    {
+      "description": "Single posting lookup returns the full record.",
+      "expected_output": "Fetches the named posting and returns its title, company, location, dates, source, and original application URL.",
+      "tools_triggered": "get_job",
+      "user_prompt": "Show me the full details for the first posting you just found"
+    },
+    {
+      "description": "Source-filtered keyword search returns that board's matching postings.",
+      "expected_output": "Returns engineering postings from the YC source newest first, each with title, company, age, source, and the original application URL, plus the total match count.",
+      "tools_triggered": "search_jobs",
+      "user_prompt": "Find engineering jobs at YC companies"
+    }
+  ],
+  "tools": {
+    "get_job": {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "justifications": {
+        "destructive_justification": "Read-only retrieval that cannot delete or modify any posting.",
+        "open_world_justification": "Reads public job-posting data from Apply's public API; changes no external state.",
+        "read_only_justification": "Retrieves one posting's record from the public API without modifying data."
+      }
+    },
+    "job_stats": {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "justifications": {
+        "destructive_justification": "Returns aggregate counts only; cannot alter the board.",
+        "open_world_justification": "Reads public aggregate counts from Apply's public API; changes no external state.",
+        "read_only_justification": "Returns board totals without modifying any data."
+      }
+    },
+    "list_jobs": {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "justifications": {
+        "destructive_justification": "Returns postings only; cannot delete, overwrite, or alter any posting.",
+        "open_world_justification": "Reads public job-posting data from Apply's public API; changes no external state.",
+        "read_only_justification": "Lists the freshest postings without modifying any data."
+      }
+    },
+    "search_jobs": {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "justifications": {
+        "destructive_justification": "Returns matching postings only; cannot delete, overwrite, or alter any posting.",
+        "open_world_justification": "Reads public job-posting data from Apply's public API; changes no external state.",
+        "read_only_justification": "Searches postings and returns matches without modifying any data."
+      }
+    }
+  }
+}
