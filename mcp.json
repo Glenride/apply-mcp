@@ -1,1 +1,1 @@
-{"$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json","mcpServers":{"apply":{"type":"streamable-http","url":"https://apply-mcp.glenride.com/mcp"}}}
+{"$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json","mcpServers":{"apply":{"extensions":{"com.openai":{"auth":{"type":"none"}}},"type":"streamable-http","url":"https://apply-mcp.glenride.com/mcp"}}}
