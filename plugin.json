@@ -36,11 +36,11 @@
         "category": "Business & Operations"
       },
       "publication": {
-        "release_notes": "Version 1.0.1: Apply serves the startup job board over stdio and streamable HTTP. Four read-only tools (search_jobs, list_jobs, get_job, job_stats) plus job:// resources, wrapping Apply's public JSON API. Every posting carries source attribution, posting/first-detected dates, an age label, and the original application URL. Tool metadata documents every parameter and return field; an unknown posting id returns found:false instead of a guess. This package sets the directory category to Business & Operations, shortens the subtitle, adds three starter prompts, and carries five positive and three negative review test cases."
+        "release_notes": "Version 1.0.2: Apply serves the startup job board over stdio and streamable HTTP. Four read-only tools (search_jobs, list_jobs, get_job, job_stats) plus job:// resources, wrapping Apply's public JSON API. Every posting carries source attribution, posting/first-detected dates, an age label, and the original application URL. Tool metadata documents every parameter and return field; an unknown posting id returns found:false instead of a guess. Information only: no products, subscriptions, or payments; no checkout or upgrade links. Directory category Business & Operations, five positive and three negative review test cases."
       },
       "review": {
         "commerce": false,
-        "commerce_description": "This plugin does not sell products or process payments. It returns public job-posting data and links to employers' own application pages.",
+        "commerce_description": "Information only. This plugin does not sell products, subscriptions, or services and processes no payments. It returns public job-posting data and links to employers' own application pages. No checkout, upgrade, or payment links appear in the plugin.",
         "test_cases": {
           "negative": [
             {
@@ -105,5 +105,5 @@
   ],
   "license": "All rights reserved",
   "name": "apply-mcp",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

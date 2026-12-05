@@ -317,6 +317,7 @@ const TERMS_HTML = PAGE(
 <p>The Apply MCP server is a free, read-only MCP server operated by Glenride. It serves public job-posting data from Apply (apply.glenride.com) at <code>https://apply-mcp.glenride.com/mcp</code>.</p>
 <ul>
 <li><strong>Read-only.</strong> No tool creates, edits, or deletes anything, and no tool submits applications.</li>
+<li><strong>Information only.</strong> The MCP server offers no paid features, subscriptions, or checkout, and processes no payments. Job application links go to employers' own pages.</li>
 <li><strong>Provided as-is.</strong> Posting data is aggregated from public sources and served without warranty. Postings may expire or change at the source; the employer's original listing controls.</li>
 <li><strong>Attribution.</strong> When you present a posting, keep its source attribution and link to the original application page.</li>
 <li><strong>Availability.</strong> The service may change or go offline without notice.</li>

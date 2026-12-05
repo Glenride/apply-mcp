@@ -10,7 +10,7 @@
 
 export const PRODUCT_NAME = "Apply";
 export const PACKAGE_NAME = "apply-mcp";
-export const VERSION = "1.0.1";
+export const VERSION = "1.0.2";
 export const SITE_URL = "https://apply.glenride.com";
 export const MCP_URL = "https://apply-mcp.glenride.com/mcp";
 

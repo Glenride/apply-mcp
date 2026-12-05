@@ -10,7 +10,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ],
   "repository": {
@@ -18,5 +18,5 @@
     "url": "https://github.com/Glenride/apply-mcp"
   },
   "title": "Apply \u2014 Startup Jobs MCP Server",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
